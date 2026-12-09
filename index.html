@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Task manager</h1>
+      <button id="notifyBtn" class="btn btn-ghost" type="button">Turn on reminders</button>
+    </header>
+
+    <!-- Tells the user exactly what to do next -->
+    <section class="focus" id="focus" aria-live="polite">
+      <p class="focus-label">What to do now</p>
+      <p class="focus-title" id="focusTitle"></p>
+      <p class="focus-hint" id="focusHint"></p>
+      <button id="focusDone" class="btn btn-light" type="button">Mark as done</button>
+    </section>
+
+    <form id="taskForm" class="add" autocomplete="off">
+      <label class="field grow">
+        <span>Task</span>
+        <input id="taskText" type="text" placeholder="e.g. Send invoice to client" maxlength="120" required>
+      </label>
+      <label class="field">
+        <span>Due (optional)</span>
+        <input id="taskDue" type="datetime-local">
+      </label>
+      <label class="field">
+        <span>Priority</span>
+        <select id="taskPriority">
+          <option value="high">High</option>
+          <option value="med" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </label>
+      <button class="btn btn-primary" type="submit">Add task</button>
+    </form>
+
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button class="chip is-active" data-filter="all" type="button">All <span id="countAll">0</span></button>
+        <button class="chip" data-filter="active" type="button">To do <span id="countActive">0</span></button>
+        <button class="chip" data-filter="done" type="button">Done <span id="countDone">0</span></button>
+      </div>
+      <label class="lead">
+        Remind me
+        <select id="leadSelect">
+          <option value="5">5 min before</option>
+          <option value="10">10 min before</option>
+          <option value="30">30 min before</option>
+          <option value="60">1 hour before</option>
+        </select>
+      </label>
+    </div>
+
+    <ul id="taskList" class="tasks"></ul>
+
+    <footer class="foot">
+      <span id="leftCount"></span>
+      <button id="clearDone" class="btn btn-ghost" type="button">Clear completed</button>
+    </footer>
+  </main>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
